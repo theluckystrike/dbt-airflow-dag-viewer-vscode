@@ -1,0 +1,335 @@
+{
+  "name": "zovo-dbt-airflow-dag-viewer",
+  "displayName": "dbt & Airflow Config Viewer",
+  "description": "Inspect dbt_project.yml, sources.yml, schema.yml, profiles.yml and airflow.cfg offline in VS Code: models/sources test coverage matrix, materialization and target summary, and hardcoded secret hygiene audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/dbt-airflow-dag-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/dbt-airflow-dag-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/dbt-airflow-dag-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "dbt",
+    "airflow",
+    "dbt-project",
+    "airflow-cfg",
+    "data-engineering",
+    "dag",
+    "sql",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-dbtview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-dbtview.viewer",
+        "displayName": "dbt & Airflow Config Viewer",
+        "selector": [
+          {
+            "filenamePattern": "dbt_project.yml"
+          },
+          {
+            "filenamePattern": "dbt_project.yaml"
+          },
+          {
+            "filenamePattern": "sources.yml"
+          },
+          {
+            "filenamePattern": "sources.yaml"
+          },
+          {
+            "filenamePattern": "schema.yml"
+          },
+          {
+            "filenamePattern": "schema.yaml"
+          },
+          {
+            "filenamePattern": "profiles.yml"
+          },
+          {
+            "filenamePattern": "profiles.yaml"
+          },
+          {
+            "filenamePattern": "airflow.cfg"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoDbtview.openWith",
+        "title": "Open in dbt & Airflow Config Viewer",
+        "category": "dbt & Airflow Config Viewer",
+        "icon": "$(database)"
+      },
+      {
+        "command": "zovoDbtview.openSample",
+        "title": "Open the Sample dbt Project Config",
+        "category": "dbt & Airflow Config Viewer"
+      },
+      {
+        "command": "zovoDbtview.openWalkthrough",
+        "title": "Get Started",
+        "category": "dbt & Airflow Config Viewer"
+      },
+      {
+        "command": "zovoDbtview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "dbt & Airflow Config Viewer"
+      },
+      {
+        "command": "zovoDbtview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "dbt & Airflow Config Viewer"
+      },
+      {
+        "command": "zovoDbtview.auditDbtAirflowConfig",
+        "title": "Audit dbt & Airflow config hygiene (Pro, 1 free try)",
+        "category": "dbt & Airflow Config Viewer"
+      },
+      {
+        "command": "zovoDbtview.diffDbtAirflowConfigs",
+        "title": "Compare two dbt or Airflow configs (Pro, 1 free try)",
+        "category": "dbt & Airflow Config Viewer"
+      },
+      {
+        "command": "zovoDbtview.exportDbtAirflowInventory",
+        "title": "Export data pipeline config inventory (Pro, 1 free try)",
+        "category": "dbt & Airflow Config Viewer"
+      },
+      {
+        "command": "zovoDbtview.zovoPro.auditDbtAirflowConfig",
+        "title": "Zovo Pro: Audit dbt & Airflow config hygiene"
+      },
+      {
+        "command": "zovoDbtview.zovoPro.diffDbtAirflowConfigs",
+        "title": "Zovo Pro: Compare two dbt or Airflow configs"
+      },
+      {
+        "command": "zovoDbtview.zovoPro.exportDbtAirflowInventory",
+        "title": "Zovo Pro: Export data pipeline config inventory"
+      },
+      {
+        "command": "zovoDbtview.zovoTitle.auditDbtAirflowConfig",
+        "title": "Zovo Pro: Audit dbt & Airflow config hygiene"
+      },
+      {
+        "command": "zovoDbtview.zovoTitle.diffDbtAirflowConfigs",
+        "title": "Zovo Pro: Compare two dbt or Airflow configs"
+      },
+      {
+        "command": "zovoDbtview.zovoTitle.exportDbtAirflowInventory",
+        "title": "Zovo Pro: Export data pipeline config inventory"
+      },
+      {
+        "command": "zovoDbtview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDbtview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDbtview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDbtview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDbtview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDbtview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDbtview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoDbtview.zovoTitle.auditDbtAirflowConfig",
+          "when": "activeCustomEditorId == 'zovo-dbtview.viewer' && config.zovoDbtview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDbtview.zovoTitle.diffDbtAirflowConfigs",
+          "when": "activeCustomEditorId == 'zovo-dbtview.viewer' && config.zovoDbtview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDbtview.zovoTitle.exportDbtAirflowInventory",
+          "when": "activeCustomEditorId == 'zovo-dbtview.viewer' && config.zovoDbtview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoDbtview.openWith",
+          "when": "resourceFilename =~ /^((dbt_project|sources|schema|profiles)\\.ya?ml|airflow\\.cfg)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoDbtview.zovoPro.auditDbtAirflowConfig",
+          "when": "resourceFilename =~ /^((dbt_project|sources|schema|profiles)\\.ya?ml|airflow\\.cfg)$/i && !explorerResourceIsFolder && config.zovoDbtview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDbtview.zovoPro.diffDbtAirflowConfigs",
+          "when": "resourceFilename =~ /^((dbt_project|sources|schema|profiles)\\.ya?ml|airflow\\.cfg)$/i && !explorerResourceIsFolder && config.zovoDbtview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDbtview.zovoPro.exportDbtAirflowInventory",
+          "when": "resourceFilename =~ /^((dbt_project|sources|schema|profiles)\\.ya?ml|airflow\\.cfg)$/i && !explorerResourceIsFolder && config.zovoDbtview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoDbtview.auditDbtAirflowConfig",
+          "when": "config.zovoDbtview.showProTools"
+        },
+        {
+          "command": "zovoDbtview.diffDbtAirflowConfigs",
+          "when": "config.zovoDbtview.showProTools"
+        },
+        {
+          "command": "zovoDbtview.exportDbtAirflowInventory",
+          "when": "config.zovoDbtview.showProTools"
+        },
+        {
+          "command": "zovoDbtview.zovoPro.auditDbtAirflowConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoDbtview.zovoPro.diffDbtAirflowConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoDbtview.zovoPro.exportDbtAirflowInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoDbtview.zovoTitle.auditDbtAirflowConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoDbtview.zovoTitle.diffDbtAirflowConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoDbtview.zovoTitle.exportDbtAirflowInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "dbt & Airflow Config Viewer",
+      "properties": {
+        "zovoDbtview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "dbt and Airflow config files up to this size open in dbt & Airflow Config Viewer."
+        },
+        "zovoDbtview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed models, sources, targets and settings shown on one page."
+        },
+        "zovoDbtview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (hygiene audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoDbtview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 dbt or Airflow configs open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoDbtview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.dbtview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoDbtview.start",
+        "title": "Get started with dbt & Airflow Config Viewer",
+        "description": "Inspect dbt_project.yml, sources.yml, schema.yml, profiles.yml and airflow.cfg offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a dbt or Airflow config",
+            "description": "Click any dbt_project.yml, sources.yml, schema.yml, profiles.yml or airflow.cfg file in the Explorer, or run Open in dbt & Airflow Config Viewer.\n[Open the sample dbt project config](command:zovoDbtview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A dbt_project.yml file open in the viewer showing the models and sources coverage matrix, materialization and target summary, and secret hygiene findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoDbtview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

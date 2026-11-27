@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Daily order fact table"
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+  - name: dim_customers_raw
+    description: "Staging customer dimension missing tests"
+    columns:
+      - name: customer_id
+      - name: email
+
+sources:
+  - name: stripe_raw
+    tables:
+      - name: charges
+        loaded_at_field: created_at
+        freshness:
+          warn_after: {count: 12, period: hour}
+        columns:
+          - name: id
+            tests:
+              - unique
+      - name: refunds
+        columns:
+          - name: id

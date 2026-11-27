@@ -1,0 +1,19 @@
+analytics_prod:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      user: dbt_dev
+      password: "{{ env_var('DBT_DEV_PASSWORD') }}"
+      database: analytics_dev
+      schema: dev_alice
+      threads: 4
+    prod:
+      type: snowflake
+      account: acme.us-east-1
+      user: dbt_svc
+      password: plaintext-prod-password-123
+      database: ANALYTICS
+      schema: PROD
+      threads: 8

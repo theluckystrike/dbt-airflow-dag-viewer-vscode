@@ -1,0 +1,17 @@
+name: analytics_warehouse
+version: '1.4.0'
+config-version: 2
+profile: analytics_prod
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+
+models:
+  analytics_warehouse:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: incremental
