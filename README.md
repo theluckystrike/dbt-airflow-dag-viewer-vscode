@@ -7,8 +7,7 @@ Inspect `dbt_project.yml`, `sources.yml`, `schema.yml`, `profiles.yml` and `airf
 ## What it opens
 
 - `dbt_project.yml` and `dbt_project.yaml` project manifests (`profile`, `require-dbt-version`, model materialization rules).
-- `schema.yml`, `schema.yaml`, `sources.yml` and `sources.yaml` definitions (models, source tables, column counts, data tests and freshness SLAs).
-- `profiles.yml` and `profiles.yaml` connection targets (adapter type, threads, database/schema and secret reference checks).
+- `schema.yml`, `sources.yml` and `profiles.yml` definitions (models, source tables, column counts, data tests, freshness SLAs, adapter targets and secret reference checks).
 - `airflow.cfg` INI files (`[core]`, `[database]`, `[webserver]`, `[api]` executor, metadata DB, Fernet key and auth settings).
 - Any matching file via the Command Palette or Explorer context menu (Open in dbt & Airflow Config Viewer).
 - Nothing to install, no dbt or Airflow CLI invoked, no cloud or network calls.
